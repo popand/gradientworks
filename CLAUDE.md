@@ -33,7 +33,7 @@ App.tsx (root)
 ├── Navigation (fixed 74 px header, .lm-header)
 ├── main
 │   ├── Hero      (.lm-panel.lm-panel-hero with art, dome and agent mockup)
-│   ├── About     (mission + on-ink checklist + three .lm-card)
+│   ├── About     (ontology explained + TraceDiagram: answer → ontology → cited source)
 │   ├── Services  (two card groups, one featured love-wash card)
 │   ├── Process   (three how-it-works step cards with DS visuals)
 │   ├── WhyUs     (serif definition list, then a full-width .on-ink band of cards)

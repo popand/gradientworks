@@ -1,14 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { revealWhen } from '../motion'
-
-const principles = [
-  'Depth in both traditional software and AI systems',
-  'Answers that cite the records they came from',
-  'Agile delivery in short, reviewable increments',
-  'End-to-end, from concept to production',
-  'Ongoing support once it is live',
-]
+import TraceDiagram from './TraceDiagram'
 
 const About = () => {
   const ref = useRef(null)
@@ -30,38 +23,19 @@ const About = () => {
           </p>
         </motion.div>
 
-        <div className="lm-grid-2 items-start" style={{ marginTop: 'var(--stack-gap)' }}>
-          <motion.div {...revealWhen(isInView, 1)}>
-            <h3 className="text-h3">Our mission</h3>
-            <p className="text-fg-soft mt-5" style={{ lineHeight: 1.65 }}>
-              We believe intelligent software should be calm to use and honest
-              about what it knows. Our mission is to give organisations robust
-              systems, strengthened by the latest advances in AI, that people
-              actually trust.
-            </p>
-            <p className="text-fg-soft mt-4" style={{ lineHeight: 1.65 }}>
-              Whether you need a custom web application, a mobile platform, or
-              an agent grounded in your own knowledge base, we bring deep
-              technical judgement and a commitment to finishing well.
-            </p>
-          </motion.div>
+        <motion.div {...revealWhen(isInView, 1)} style={{ marginTop: 'var(--stack-gap)' }}>
+          <TraceDiagram />
+        </motion.div>
 
-          {/* The one dark surface in the section: the DS on-ink treatment. */}
-          <motion.div
-            {...revealWhen(isInView, 2)}
-            className="on-ink lm-grain rounded-card"
-            style={{ padding: 'clamp(28px, 3.5vw, 44px)' }}
-          >
-            <h3 className="text-h3" style={{ color: 'var(--cream)' }}>What you can count on</h3>
-            <ul className="lm-plain-list mt-5">
-              {principles.map((item, index) => (
-                <motion.li key={item} {...revealWhen(isInView, 3 + index)}>
-                  {item}
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
+        <motion.p
+          {...revealWhen(isInView, 2)}
+          className="text-fg-soft text-center mx-auto"
+          style={{ marginTop: 28, maxWidth: 620, lineHeight: 1.65, textWrap: 'pretty' }}
+        >
+          We believe intelligent software should be calm to use and honest
+          about what it knows. In practice that means every line of an answer
+          points to the record behind it, so your team can check it.
+        </motion.p>
       </div>
     </section>
   )
