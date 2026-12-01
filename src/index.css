@@ -300,6 +300,10 @@ a:focus-visible, button:focus-visible:not(.btn), .lm-burger:focus-visible { outl
 .lm-textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px #fff67e99; }
 .lm-textarea.error { border-color: var(--danger); }
 
+/* The send failure is a sentence with a way round it, so it reads in body
+   type rather than the mono micro note used for field hints. */
+.lm-send-error { font-family: var(--sans); font-size: var(--text-body-sm); letter-spacing: 0; line-height: 1.5; }
+
 /* Form label: the DS mono micro label, left-aligned and block. */
 .lm-label { display: block; margin-bottom: 8px; }
 

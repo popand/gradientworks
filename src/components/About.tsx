@@ -4,7 +4,7 @@ import { revealWhen } from '../motion'
 
 const principles = [
   'Depth in both traditional software and AI systems',
-  'A track record of shipping solutions that scale',
+  'Answers that cite the records they came from',
   'Agile delivery in short, reviewable increments',
   'End-to-end, from concept to production',
   'Ongoing support once it is live',
@@ -19,13 +19,14 @@ const About = () => {
       <div className="wrap">
         <motion.div {...revealWhen(isInView, 0)} className="lm-section-head">
           <h2>
-            We bridge the gap between
+            An ontology is a map
             <br />
-            software and <em>intelligence.</em>
+            of <em>your business.</em>
           </h2>
           <p className="sub">
-            One team that can design the system, build it, and teach it to
-            reason over your data.
+            It names the things you work with, such as customers, contracts
+            and assets, and how they relate. Agents built on that map fetch
+            the right facts and can show where each answer came from.
           </p>
         </motion.div>
 

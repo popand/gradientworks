@@ -40,7 +40,7 @@ const aiServices: ServiceItem[] = [
   {
     title: 'RAG applications',
     description:
-      'Retrieval-augmented generation over ontology-driven knowledge graphs, so answers stay precise and traceable to your data.',
+      'Retrieval-augmented generation: the model looks facts up in your knowledge graph before it answers, so answers stay precise and traceable to your data.',
   },
   {
     title: 'Ontology engineering',
@@ -50,12 +50,12 @@ const aiServices: ServiceItem[] = [
   {
     title: 'LLM integration and optimisation',
     description:
-      'Model integration, prompt engineering and fine-tuning tuned for your latency, cost and quality targets.',
+      'Large language models integrated, prompted and fine-tuned for your latency, cost and quality targets.',
   },
   {
     title: 'Intelligent automation',
     description:
-      'Workflow automation that turns repetitive processes into supervised, self-improving ones.',
+      'Workflow automation that hands repetitive steps to agents, with people approving the decisions that matter.',
   },
 ]
 
@@ -82,13 +82,13 @@ const Services = () => {
         <motion.div {...revealWhen(isInView, 0)} className="lm-section-head">
           <div className="eyebrow">What we do</div>
           <h2>
-            Full-spectrum technology
+            Agents on top,
             <br />
-            <em>expertise.</em>
+            <em>solid systems underneath.</em>
           </h2>
           <p className="sub">
-            Two disciplines, one team. Classic software engineering and the
-            agentic layer that sits on top of it.
+            Two disciplines, one team: the agentic layer, and the software
+            engineering it depends on.
           </p>
         </motion.div>
 

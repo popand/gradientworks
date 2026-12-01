@@ -56,8 +56,8 @@ const Footer = () => {
             </a>
             <div className="lm-footer-tag">Software & agentic AI · Toronto</div>
             <p className="mt-5" style={{ color: 'var(--band-sub)', fontSize: 'var(--text-btn-sm)', lineHeight: 1.6, maxWidth: 360 }}>
-              Expert consulting for software development and agentic AI,
-              bridging traditional engineering with what is now possible.
+              AI agents grounded in ontologies, and the software they run on,
+              built by one senior team.
             </p>
           </div>
 

@@ -10,13 +10,15 @@ const Wave = () => (
   </span>
 )
 
-// A run, step by step. No invented latencies or counts: the sequence is the
+// One illustrative run of an ontology-grounded agent: a business term
+// resolved to classes, a walk along their relationships, then an answer that
+// cites its records. No invented latencies or counts: the sequence is the
 // point, not fake telemetry.
 const trace = [
-  { step: '01 · Plan', text: 'Split the request into retrieval steps and one synthesis pass.' },
-  { step: '02 · Retrieve', text: 'Pulled the relevant sources from the knowledge graph.' },
-  { step: '03 · Reason', text: 'Cross-referenced revenue against the competitor set.' },
-  { step: '04 · Deliver', text: 'Drafted the report and placed it in the shared workspace.' },
+  { step: '01 · Resolve', text: 'Mapped “renewal risk” to Customer, Contract and SLA in your ontology.' },
+  { step: '02 · Traverse', text: 'Followed Customer → has contract → Contract to this quarter’s renewals.' },
+  { step: '03 · Retrieve', text: 'Pulled the SLA breaches and support tickets linked to those contracts.' },
+  { step: '04 · Answer', text: 'Ranked the accounts at risk. Each line cites the record it came from.' },
 ]
 
 const Hero = () => {
@@ -31,26 +33,27 @@ const Hero = () => {
 
         <div className="lm-panel-content">
           <div className="eyebrow lm-load">
-            Software & agentic AI consultancy
+            Ontology-grounded AI agents
           </div>
 
           <h1 className="lm-load lm-load-1">
-            Build intelligent software.
+            Agents that answer from your data,
             <br />
-            Ship with <em>confidence.</em>
+            and <em>show where.</em>
           </h1>
 
           <p className="sub lm-load lm-load-2">
-            Senior full-stack engineering and agentic AI, from enterprise
-            applications to agents grounded in your own data.
+            We build agents on a model of your business, so every answer
+            traces back to its source. The same senior team builds the
+            software they run on.
           </p>
 
           <div className="lm-ctas lm-load lm-load-2">
             <button className="btn btn-primary" onClick={() => scrollToSection('#contact')}>
               Book a call
             </button>
-            <button className="btn btn-glass" onClick={() => scrollToSection('#services')}>
-              See what we build
+            <button className="btn btn-glass" onClick={() => scrollToSection('#process')}>
+              See how we work
             </button>
           </div>
         </div>
@@ -71,10 +74,10 @@ const Hero = () => {
           <div className="lm-glass lm-glass-pill relative z-6" style={{ marginBottom: -16 }}>
             <Wave />
             <span className="lm-glass-text">
-              agent · retrieving sources and drafting the Q3 analysis
+              agent · which renewals are at risk this quarter?
               <span className="lm-caret" />
             </span>
-            <span className="lm-status">Running</span>
+            <span className="lm-status done">Answered</span>
           </div>
 
           <div className="lm-mock">
@@ -97,7 +100,7 @@ const Hero = () => {
                 ))}
                 <div className="flex items-center justify-between mt-3">
                   <span className="lm-mono-pill" style={{ background: 'var(--leaf-wash)', color: 'var(--leaf-ink)' }}>
-                    Report ready
+                    Sources cited
                   </span>
                   <span className="lm-status done" style={{ color: 'var(--forest)' }}>Run complete</span>
                 </div>
