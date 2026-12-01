@@ -30,7 +30,9 @@ const Navigation = () => {
   // each section, not a scroll listener; the band in the middle of the
   // viewport decides which one is current.
   useEffect(() => {
-    const ids = ['#home', ...navItems.map((i) => i.href)]
+    // #process has no nav item: observing it clears the highlight there
+    // instead of leaving "Services" lit through a section it doesn't name.
+    const ids = ['#home', '#process', ...navItems.map((i) => i.href)]
     const sections = ids.map((id) => document.querySelector(id)).filter((el): el is Element => el !== null)
     const observer = new IntersectionObserver(
       (entries) => {

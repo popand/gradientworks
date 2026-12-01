@@ -4,6 +4,11 @@ import IconSwap from './IconSwap'
 import { EASE_SMOOTH, revealWhen } from '../motion'
 
 type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error'
+
+// Shown for server and network failures: what failed, that nothing was lost,
+// and the way round it.
+const SEND_FAILED =
+  'We could not send that. Your message is still here, so try again, or email contact@gradientworks.ca.'
 type Field = 'name' | 'email' | 'message'
 
 /** Indeterminate progress for the submit button. The spin is CSS so it keeps
@@ -69,7 +74,8 @@ const Contact = () => {
       const result = await response.json().catch(() => ({}))
 
       if (!response.ok) {
-        throw new Error(result.error || 'Something went wrong. Please try again.')
+        // 4xx carries a message about the input; anything else is our failure.
+        throw new Error(response.status < 500 && result.error ? result.error : SEND_FAILED)
       }
 
       setStatus('sent')
@@ -77,9 +83,8 @@ const Contact = () => {
       setTouched({})
     } catch (err) {
       setStatus('error')
-      setErrorMessage(
-        err instanceof Error ? err.message : 'Something went wrong. Please try again.'
-      )
+      // A TypeError is fetch failing on the network: its message is not for people.
+      setErrorMessage(err instanceof Error && !(err instanceof TypeError) ? err.message : SEND_FAILED)
     }
   }
 
@@ -173,7 +178,7 @@ const Contact = () => {
                 aria-invalid={showError('message') ? true : undefined}
                 aria-describedby={showError('message') ? 'message-error' : undefined}
                 className={`lm-textarea${showError('message') ? ' error' : ''}`}
-                placeholder="Tell us about the project…"
+                placeholder="What are you trying to build, and who is it for?"
               />
               {showError('message') && <p id="message-error" className="lm-field-note error">{showError('message')}</p>}
             </div>
@@ -186,7 +191,7 @@ const Contact = () => {
               className="btn btn-sun w-full justify-center"
               style={{ marginTop: 6 }}
             >
-              {status === 'sending' ? 'Sending…' : 'Send message'}
+              {status === 'sending' ? 'Sending…' : 'Request a call'}
               <IconSwap swapKey={status === 'sending' ? 'spinner' : 'arrow'}>
                 {status === 'sending' ? <Spinner /> : <span aria-hidden="true">→</span>}
               </IconSwap>
@@ -207,7 +212,7 @@ const Contact = () => {
                     className="lm-field-note"
                     style={{ color: 'var(--forest)' }}
                   >
-                    Thanks, your message is on its way. We will be in touch shortly.
+                    Thanks, your message is on its way. We will reply by email to find a time to talk.
                   </motion.p>
                 )}
                 {status === 'error' && (
@@ -217,7 +222,7 @@ const Contact = () => {
                     animate={{ opacity: 1, transform: 'translateY(0px)' }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.25, ease: EASE_SMOOTH }}
-                    className="lm-field-note error"
+                    className="lm-field-note error lm-send-error"
                   >
                     {errorMessage}
                   </motion.p>

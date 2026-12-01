@@ -9,26 +9,26 @@ const differentiators = [
       'Traditional software engineering discipline and current AI capability in the same people, not two vendors.',
   },
   {
-    title: 'Rapid, reviewable delivery',
+    title: 'Reviewable delivery',
     description:
-      'Agile increments and a modern stack let us ship faster without trading away quality.',
+      'Short increments your team reviews and signs off, so you see working software early and can steer it.',
   },
   {
-    title: 'Future-ready systems',
+    title: 'Answers you can trace',
     description:
-      'Architectures that scale and evolve with the business as models, clouds and requirements change.',
+      'Agents built on your ontology cite the records behind each answer, so a reviewer can check it instead of trusting it.',
   },
   {
-    title: 'A technology partner',
+    title: 'We stay after launch',
     description:
-      'We do not just build the software. We stay invested in how it performs for you over time.',
+      'We watch what we ship, tune it as your data and models change, and hand over when your team is ready.',
   },
 ]
 
 const useCases = [
   {
     scenario: 'Growing startup',
-    solution: 'An MVP with AI-powered features that stand out from day one.',
+    solution: 'An MVP with agent features, built on a data model that holds as you grow.',
   },
   {
     scenario: 'Enterprise modernisation',
@@ -36,11 +36,11 @@ const useCases = [
   },
   {
     scenario: 'Data-rich organisation',
-    solution: 'Ontology-enhanced RAG that unlocks structured insight from your own knowledge base.',
+    solution: 'An ontology over your documents and databases, so people can ask questions and get answers that cite their sources.',
   },
   {
     scenario: 'Process-heavy business',
-    solution: 'Agents that take over complex workflows and reduce operating cost.',
+    solution: 'Agents that take on the repetitive steps of complex workflows, with people approving what matters.',
   },
 ]
 
@@ -54,9 +54,9 @@ const WhyUs = () => {
         <div className="wrap">
           <motion.div {...revealWhen(isInView, 0)} className="lm-section-head">
             <h2>
-              Why teams choose
+              How we are
               <br />
-              <em>GradientWorks.</em>
+              <em>different.</em>
             </h2>
           </motion.div>
 
@@ -81,13 +81,13 @@ const WhyUs = () => {
           <motion.div {...revealWhen(isInView, 5)} className="lm-section-head">
             <div className="eyebrow">Where we start</div>
             <h2>
-              Built for
+              Engagements we
               <br />
-              <em>every scenario.</em>
+              <em>take on most.</em>
             </h2>
             <p className="sub">
-              Forward-thinking teams use intelligent software to change how
-              they operate. These are the engagements we take on most.
+              Each one starts the same way: a conversation, then a written
+              scope.
             </p>
           </motion.div>
 
