@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-GradientWorks is a single-page React website for a consulting company specializing in software development and agentic AI solutions. The site is built with React 19, TypeScript, Vite, and Tailwind CSS v4, optimized for static deployment to GitHub Pages.
+GradientWorks is a single-page React website for a consulting company specializing in software development and agentic AI solutions. The site is built with React 19, TypeScript, Vite, and Tailwind CSS v4, deployed to Vercel as a static build plus one serverless function (`api/contact.ts`).
 
 The visual language is the **Lemon Design System** (Claude Design project "Lemon Design System", reverse-engineered from heylemon.ai): cream ground, warm ink, a single lemon-yellow accent, Source Serif 4 headlines with one italic turn, Geist Mono labels, pills and large radii, tinted shadows, soft motion.
 
@@ -15,14 +15,12 @@ The visual language is the **Lemon Design System** (Claude Design project "Lemon
 npm run dev              # Start dev server on http://localhost:5173
 
 # Building
-npm run build           # TypeScript compilation + Vite production build
+npm run build           # Type-check, Vite build, SSR build, then prerender (scripts/prerender.mjs)
 npm run preview         # Preview production build locally
 
-# Deployment
-npm run deploy          # Build and deploy to gh-pages branch
 ```
 
-Note: Deployment automatically triggers on push to main via GitHub Actions workflow.
+Note: Vercel's GitHub integration deploys every push to main to production, and every PR gets a preview deployment (the only PR check). There are no GitHub Actions workflows. The `npm run deploy` script (gh-pages) is a leftover from the old GitHub Pages setup; don't use it.
 
 ## Architecture
 
@@ -50,7 +48,7 @@ Smooth scrolling is per click via `scrollToSection()` in `src/motion.ts`, which 
 
 **The design system CSS is vendored verbatim** into `src/styles/lemon/`:
 
-- `fonts.css` — `--serif`, `--sans`, `--mono` (the Google Fonts `@import` itself sits at the top of `src/index.css`, because CSS requires `@import` before any rule)
+- `fonts.css` — `--serif`, `--sans`, `--mono` (the Google Fonts stylesheet is a preconnected `<link>` in `index.html`, not an `@import`; `src/index.css` adds metric-matched `Source Serif 4 Fallback` / `Inter Fallback` faces so the font swap doesn't shift layout)
 - `colors_and_type.css` — every token (`--cream`, `--ink`, `--yellow`, `--forest`, `--fg-soft`, `--line`, radii, shadows, easing, durations, `--grain`), base element styles, `h1/h2` serif rules, `.eyebrow .sub .micro .tag .note .step-num .hl .on-ink .rv`
 - `components.css` — `.wrap .lm-section .lm-grid-* .lm-panel* .lm-header* .btn* .lm-tab .lm-chip .lm-glass* .lm-card* .lm-quote* .lm-stat .lm-notch .lm-keycap .lm-mock* .lm-footer* .lm-input .lm-input-group .lm-say .lm-dome`
 
@@ -100,7 +98,13 @@ Framer Motion, tuned to the DS motion tokens via `src/motion.ts`:
 
 ### Base Path
 
-`vite.config.ts` uses `base: '/'` because the site is served from the custom domain in `public/CNAME` (gradientworks.ca).
+`vite.config.ts` uses `base: '/'` because the site is served from the root of its custom domain (gradientworks.ca, configured in Vercel). `public/CNAME` is a leftover from GitHub Pages. `vercel.json` has no rewrites: unknown paths get `dist/404.html` with status 404.
+
+### Prerendering
+
+`npm run build` runs a second Vite build of `src/entry-server.tsx` and then `scripts/prerender.mjs`, which writes the rendered homepage into `dist/index.html` (so the h1, `<main>` and copy are in the server HTML) and writes `dist/404.html` from `src/NotFound.tsx` as static markup with no script. `src/main.tsx` hydrates when `#root` has content and renders from scratch in dev. Components must render the same on server and client: no `window`/`document` during render, only in effects and handlers. The hero entrance is CSS (`.lm-load`), not Motion, so it paints before the bundle loads.
+
+Meta tags, canonical, Open Graph (`public/og.png`, 1200×630) and Organization JSON-LD live in `index.html`.
 
 ### Contact Information
 
@@ -119,7 +123,13 @@ These appear in `src/components/Contact.tsx` and `src/components/Footer.tsx`.
 
 ## Deployment Flow
 
-1. **Automatic (recommended)**: Push to main → GitHub Actions builds and deploys
-2. **Manual**: Run `npm run deploy` → builds and pushes to gh-pages branch
+Hosting is Vercel, connected through its GitHub integration:
 
-GitHub Pages must be configured to deploy from the `gh-pages` branch (or use GitHub Actions source in repo settings).
+1. Push or merge to main → Vercel builds (`npm run build`) and deploys to production.
+2. Open a PR → Vercel builds a preview deployment, which is the PR's only check.
+
+The contact form's `/api/contact` function needs the Resend environment variables set in the Vercel project (see `CONTACT_FORM_SETUP.md`).
+
+## Review evidence
+
+`/jury` saves screenshots and audits to `.jury/<host>/`, and Impeccable writes to `.impeccable/`. `.jury/` is gitignored. In `.impeccable/`, commit `config.json` and `critique/ignore.md` if they exist; the critique snapshots are local.

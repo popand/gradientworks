@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { reveal, scrollToSection } from '../motion'
+import { scrollToSection } from '../motion'
 
 const Wave = () => (
   <span className="lm-wave" aria-hidden="true">
@@ -31,29 +30,29 @@ const Hero = () => {
         </div>
 
         <div className="lm-panel-content">
-          <motion.div {...reveal(0)} className="eyebrow">
+          <div className="eyebrow lm-load">
             Software & agentic AI consultancy
-          </motion.div>
+          </div>
 
-          <motion.h1 {...reveal(1)}>
+          <h1 className="lm-load lm-load-1">
             Build intelligent software.
             <br />
             Ship with <em>confidence.</em>
-          </motion.h1>
+          </h1>
 
-          <motion.p {...reveal(2)} className="sub">
+          <p className="sub lm-load lm-load-2">
             Senior full-stack engineering and agentic AI, from enterprise
             applications to agents grounded in your own data.
-          </motion.p>
+          </p>
 
-          <motion.div {...reveal(2)} className="lm-ctas">
+          <div className="lm-ctas lm-load lm-load-2">
             <button className="btn btn-primary" onClick={() => scrollToSection('#contact')}>
               Book a call
             </button>
             <button className="btn btn-glass" onClick={() => scrollToSection('#services')}>
               See what we build
             </button>
-          </motion.div>
+          </div>
         </div>
 
         {/* Cream dome the mockup sits on. */}
@@ -65,9 +64,8 @@ const Hero = () => {
 
         {/* What an engagement looks like: the agent's voice pill and an
             app-window mockup of a run, redrawn in the DS mockup frame. */}
-        <motion.div
-          {...reveal(3)}
-          className="relative z-4 w-full mt-auto"
+        <div
+          className="relative z-4 w-full mt-auto lm-load lm-load-3"
           style={{ maxWidth: 660, marginBottom: 'clamp(28px, 5.5vh, 64px)', paddingTop: 20 }}
         >
           <div className="lm-glass lm-glass-pill relative z-6" style={{ marginBottom: -16 }}>
@@ -106,7 +104,7 @@ const Hero = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter:opsz,wght@14..32,100..900&family=Geist+Mono:wght@100..900&display=swap');
 @import "tailwindcss";
 
 /* Lemon Design System — vendored verbatim from the Claude Design project
@@ -82,8 +81,8 @@
   --color-line-strong: #1a1a172e;
 
   /* Type */
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --text-tag: 9.5px;
@@ -138,6 +137,19 @@
    above; nothing introduces a new colour, radius, shadow or curve.
    ------------------------------------------------------------------ */
 
+/* Font-swap layout shift. Until the Google fonts arrive the page paints in
+   Georgia and Arial, which set wider and taller, so the hero reflowed when the
+   web fonts landed (most of the CLS). These faces scale the fallbacks to the
+   web fonts' metrics (values from @capsizecss/metrics), so the swap changes
+   the letterforms but not the layout. The DS stacks are re-declared here with
+   the fallback inserted; fonts.css itself stays as vendored. */
+@font-face { font-family: "Source Serif 4 Fallback"; src: local("Georgia"); size-adjust: 107.45%; ascent-override: 96.42%; descent-override: 31.18%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 107.12%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; }
+:root {
+  --serif: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, 'Times New Roman', serif;
+  --sans:  'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 /* Hero / panel artwork. The design system calls for painterly lavender-sky
    over meadow imagery; until real renders exist this is the tokenised stand-in
    (violet-soft → peri → sand → green) with a soft lemon sun. */
@@ -173,19 +185,53 @@
    and the current section is answered in the nav itself ("where am I?"). */
 .lm-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; }
 .lm-nav a[aria-current="true"] { opacity: 1; font-weight: 560; }
-.lm-nav a[aria-current="true"]::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 8px; height: 2px; border-radius: 1px; background: var(--yellow); }
 .lm-nav a { position: relative; }
 .lm-footer a.link { min-height: 32px; display: flex; align-items: center; }
 a.hl { display: inline-block; padding-block: 6px; }
+
+/* Hover answers on every primary link, not just buttons. */
+.btn-primary:hover, .btn-glass:hover { transform: translateY(-3px); }
+.lm-nav a::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 8px; height: 2px; border-radius: 1px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-smooth); }
+.lm-nav a:hover::after, .lm-nav a[aria-current="true"]::after { transform: scaleX(1); }
+.lm-logo svg { transition: transform var(--dur-base) var(--ease-smooth); }
+.lm-logo:hover svg { transform: rotate(-14deg); }
+.lm-notch-alt a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast); }
+.lm-notch-alt a:hover { text-decoration-color: currentColor; }
+@media (hover: none) { .lm-logo:hover svg { transform: none; } }
+
+/* Mockup meta label: the DS #8a8a80 is 3.16:1 on the mock bar; --gray clears 4.5:1. */
+.lm-mock-meta { color: var(--gray); }
+
+/* Hero entrance in CSS, not Motion: the hero is prerendered, so it reveals on
+   first paint without waiting for the bundle (LCP). Same reveal as
+   motion.ts: 700 ms, --ease-smooth, a 14 px rise, 80 ms between steps.
+   Transform-only movement, so nothing shifts layout. */
+@keyframes lm-load { from { opacity: 0; transform: translateY(14px); } }
+.lm-load { animation: lm-load var(--dur-reveal) var(--ease-smooth) both; }
+.lm-load-1 { animation-delay: var(--reveal-d1); }
+.lm-load-2 { animation-delay: var(--reveal-d2); }
+.lm-load-3 { animation-delay: var(--reveal-d3); }
+@media (prefers-reduced-motion: reduce) { .lm-load { animation: none; } }
+
+/* Skip link: off screen until focused, then a pill above the header. */
+.lm-skip { transition: none; position: fixed; top: 12px; left: 12px; z-index: 100; transform: translateY(-160%); }
+.lm-skip:not(:focus-visible) { opacity: 0; box-shadow: none; pointer-events: none; }
+.lm-skip:focus-visible { transform: none; }
+main:focus { outline: none; }
+
+/* A scroll reveal never hides what the keyboard is on: if focus lands inside a
+   wrapper that is still fading in (inline opacity from Motion), show it now. */
+[style*="opacity"]:has(:focus-visible) { opacity: 1 !important; transform: none !important; }
 
 /* Keyboard focus is as visible as the pointer's hover. */
 a:focus-visible, button:focus-visible:not(.btn), .lm-burger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .on-ink a:focus-visible, .lm-footer a:focus-visible { outline-color: var(--yellow); }
 
-/* Scroll edge, not a hard divider: where the floating header meets content,
-   the cream fades out instead of a 1 px line. */
-.lm-header.scrolled { border-bottom-color: transparent; }
-.lm-header.scrolled::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none; background: linear-gradient(var(--cream), transparent); opacity: .7; }
+/* Header ground. The DS cream-at-80% let headings and body copy read through
+   the wordmark once the page moved (even at 95%, cream text on the ink band
+   still ghosted through), so the scrolled header is solid cream with one
+   --line hairline where it ends. */
+.lm-header.scrolled { background: var(--cream); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: var(--line); }
 
 /* Inset dark band: the on-ink section as a rounded tile. */
 .lm-band { border-radius: var(--radius-lg); overflow: hidden; }

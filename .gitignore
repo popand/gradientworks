@@ -28,3 +28,9 @@ dist-ssr
 .env.local
 .env*.local
 .vercel
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Review evidence from /jury (screenshots, audits) — regenerable
+/.jury/

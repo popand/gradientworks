@@ -14,8 +14,9 @@ function App() {
     // only opacity animates, so scroll-revealed content still becomes visible.
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen">
+        <a href="#main" className="btn btn-primary btn-sm lm-skip">Skip to content</a>
         <Navigation />
-        <main>
+        <main id="main" tabIndex={-1}>
           <Hero />
           <About />
           <Services />
