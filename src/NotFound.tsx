@@ -15,6 +15,9 @@ const NotFound = () => (
             GradientWorks
           </span>
         </a>
+        <div className="lm-header-cta">
+          <a href="/#contact" className="btn btn-primary btn-sm">Book a call</a>
+        </div>
       </div>
     </header>
     <main id="main" className="flex-1 flex items-center" style={{ padding: 'calc(var(--header) + var(--secpad)) var(--gutter) var(--secpad)' }}>

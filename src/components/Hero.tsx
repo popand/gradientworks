@@ -74,7 +74,8 @@ const Hero = () => {
           <div className="lm-glass lm-glass-pill relative z-6" style={{ marginBottom: -16 }}>
             <Wave />
             <span className="lm-glass-text">
-              agent · which renewals are at risk this quarter?
+              <span className="sm:hidden">renewals at risk?</span>
+              <span className="hidden sm:inline">agent · which renewals are at risk this quarter?</span>
               <span className="lm-caret" />
             </span>
             <span className="lm-status done">Answered</span>

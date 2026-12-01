@@ -112,9 +112,10 @@ const Services = () => {
 
         <motion.div
           {...revealWhen(isInView, 12)}
-          className="flex justify-center"
+          className="flex flex-col items-center gap-5 text-center"
           style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}
         >
+          <p className="text-fg-soft">Not sure which of these you need? Describe the problem and we will tell you.</p>
           <button className="btn btn-primary" onClick={() => scrollToSection('#contact')}>
             Book a call
           </button>

@@ -213,6 +213,22 @@ a.hl { display: inline-block; padding-block: 6px; }
 .lm-load-3 { animation-delay: var(--reveal-d3); }
 @media (prefers-reduced-motion: reduce) { .lm-load { animation: none; } }
 
+/* Polish pass. */
+/* The logo mark is a fixed-size glyph: in a squeezed flex row (the phone
+   footer) the SVG shrank to 0 px and the wordmark lost its mark. */
+.lm-logo svg { flex: none; }
+/* Phone footer: the brand block and the contact column take the full width,
+   so the description isn't squeezed into a 150 px column and the email
+   address isn't pushed past the gutter. */
+@media (max-width: 560px) {
+  .lm-footer-grid > :first-child, .lm-footer-grid > :last-child { grid-column: 1 / -1; }
+}
+/* The "Prefer email?" link: a 44 px tall target without moving the line. */
+.lm-notch-alt a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+/* No one-word last lines in body copy; headings break evenly. */
+.sub, .lm-card p, .lm-dl-row dd, .lm-plain-list li, .lm-notch-form p { text-wrap: pretty; }
+h2, h3 { text-wrap: balance; }
+
 /* Skip link: off screen until focused, then a pill above the header. */
 .lm-skip { transition: none; position: fixed; top: 12px; left: 12px; z-index: 100; transform: translateY(-160%); }
 .lm-skip:not(:focus-visible) { opacity: 0; box-shadow: none; pointer-events: none; }
