@@ -30,22 +30,28 @@ const softwareServices: ServiceItem[] = [
   },
 ]
 
-// The first entry is the featured card; it spans two columns on desktop.
+// The method the rest of the agentic work stands on, featured on its own.
+const method = {
+  title: 'Ontology-grounded retrieval',
+  parts: [
+    {
+      title: 'Ontology engineering',
+      description:
+        'Structured models of the concepts, relationships and rules in your domain, so machines can reason over it with precision.',
+    },
+    {
+      title: 'RAG over the graph',
+      description:
+        'Retrieval-augmented generation: the model looks facts up in your knowledge graph before it answers, so answers stay precise and traceable to your data.',
+    },
+  ],
+}
+
 const aiServices: ServiceItem[] = [
   {
     title: 'AI agent development',
     description:
-      'Autonomous agents grounded in domain ontologies, able to plan, reason and carry out complex tasks with minimal supervision.',
-  },
-  {
-    title: 'RAG applications',
-    description:
-      'Retrieval-augmented generation: the model looks facts up in your knowledge graph before it answers, so answers stay precise and traceable to your data.',
-  },
-  {
-    title: 'Ontology engineering',
-    description:
-      'Structured models of the concepts, relationships and rules in your domain, so machines can reason over it with precision.',
+      'Agents grounded in your ontology, able to plan, reason and carry out complex tasks, and to escalate when unsure.',
   },
   {
     title: 'LLM integration and optimisation',
@@ -63,19 +69,6 @@ const Services = () => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
-  const card = (service: ServiceItem, step: number, featured = false) => (
-    <motion.article
-      key={service.title}
-      {...revealWhen(isInView, step)}
-      className={`lm-card hoverable${featured ? ' feature md:col-span-2' : ''}`}
-    >
-      <div className="lm-card-body">
-        <h3 style={{ fontSize: featured ? 'var(--text-title)' : 'var(--text-h3)' }}>{service.title}</h3>
-        <p style={featured ? { maxWidth: '52ch' } : undefined}>{service.description}</p>
-      </div>
-    </motion.article>
-  )
-
   return (
     <section id="services" ref={ref} className="lm-section" style={{ paddingTop: 0 }}>
       <div className="wrap">
@@ -92,28 +85,63 @@ const Services = () => {
           </p>
         </motion.div>
 
-        <div style={{ marginTop: 'var(--stack-gap)' }}>
-          <motion.h3 {...revealWhen(isInView, 1)} className="text-h3" style={{ marginBottom: 18 }}>
-            Software development
-          </motion.h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4" style={{ gap: 'var(--grid-gap)' }}>
-            {softwareServices.map((s, i) => card(s, 2 + i))}
+        {/* Agents on top: the method leads, three services build on it. */}
+        <div className="lm-svc-group" style={{ marginTop: 'var(--stack-gap)' }}>
+          <motion.h3 {...revealWhen(isInView, 1)} className="lm-svc-head">Agentic AI</motion.h3>
+
+          <motion.article {...revealWhen(isInView, 2)} className="lm-card feature lm-svc-method">
+            <div className="lm-card-body">
+              <h3 style={{ fontSize: 'var(--text-title)' }}>{method.title}</h3>
+              <div className="lm-svc-parts">
+                {method.parts.map((part) => (
+                  <div key={part.title}>
+                    <h4>{part.title}</h4>
+                    <p>{part.description}</p>
+                  </div>
+                ))}
+              </div>
+              <a
+                href="#about"
+                className="lm-svc-link"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToSection('#about')
+                }}
+              >
+                See how an answer traces back <span aria-hidden="true">↑</span>
+              </a>
+            </div>
+          </motion.article>
+
+          <div className="grid md:grid-cols-3" style={{ gap: 'var(--grid-gap)' }}>
+            {aiServices.map((s, i) => (
+              <motion.article key={s.title} {...revealWhen(isInView, 3 + i)} className="lm-card hoverable">
+                <div className="lm-card-body">
+                  <h3 style={{ fontSize: 'var(--text-h3)' }}>{s.title}</h3>
+                  <p>{s.description}</p>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
 
-        <div style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
-          <motion.h3 {...revealWhen(isInView, 6)} className="text-h3" style={{ marginBottom: 18 }}>
-            Agentic AI
-          </motion.h3>
-          <div className="grid md:grid-cols-3" style={{ gap: 'var(--grid-gap)' }}>
-            {aiServices.map((s, i) => card(s, 7 + i, i === 0))}
-          </div>
+        {/* Systems underneath: a quiet foundation strip, not another card row. */}
+        <div className="lm-svc-group" style={{ marginTop: 'clamp(48px, 6vw, 80px)' }}>
+          <motion.h3 {...revealWhen(isInView, 6)} className="lm-svc-head">The systems underneath</motion.h3>
+          <motion.dl {...revealWhen(isInView, 7)} className="lm-svc-base">
+            {softwareServices.map((s) => (
+              <div key={s.title}>
+                <dt>{s.title}</dt>
+                <dd>{s.description}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
         <motion.div
-          {...revealWhen(isInView, 12)}
+          {...revealWhen(isInView, 8)}
           className="flex flex-col items-center gap-5 text-center"
-          style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}
+          style={{ marginTop: 'clamp(48px, 6vw, 80px)' }}
         >
           <p className="text-fg-soft">Not sure which of these you need? Describe the problem and we will tell you.</p>
           <button className="btn btn-primary" onClick={() => scrollToSection('#contact')}>
