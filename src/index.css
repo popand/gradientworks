@@ -346,6 +346,70 @@ a:focus-visible, button:focus-visible:not(.btn), .lm-burger:focus-visible { outl
 .lm-trace:last-child { border-bottom: 0; }
 .lm-trace .step-num { flex: none; width: 120px; white-space: nowrap; }
 
+/* ------------------------------------------------------------------
+   Trace diagram (About): answer → ontology → sources, in the DS mock
+   window. Quiet ink hairlines everywhere; the selected line's path is the
+   only colour, in the yellow mark.
+   ------------------------------------------------------------------ */
+.lm-tr { margin: 0; font-size: var(--text-body-sm); }
+.lm-tr-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr); gap: 28px; padding: 24px; }
+.lm-tr .note { margin: 0 0 12px; }
+.lm-tr-q { margin: 0 0 22px; font-family: var(--serif); font-size: var(--text-h3); font-weight: 560; line-height: 1.25; letter-spacing: var(--tracking-display); color: var(--ink); text-wrap: balance; }
+.lm-tr-lines { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lm-tr-line {
+  position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%;
+  padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--white);
+  text-align: left; color: var(--ink); cursor: pointer;
+  transition: background-color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth);
+}
+.lm-tr-line:hover { border-color: var(--line-strong); }
+.lm-tr-line[data-active] { background: var(--love-wash); border-color: var(--yellow-deep); }
+.lm-tr-line:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lm-tr-account { font-weight: 560; }
+.lm-tr-detail { grid-column: 1; color: var(--fg-soft); }
+.lm-tr-cite { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--mono); font-size: var(--text-micro); color: var(--forest); }
+
+.lm-tr-graph { position: relative; height: 300px; }
+.lm-tr-graph svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lm-tr-graph line { stroke: var(--line-strong); stroke-width: 1.25; transition: stroke 200ms var(--ease-smooth), stroke-width 200ms var(--ease-smooth); }
+.lm-tr-graph line.on { stroke: var(--ink); stroke-width: 2; }
+.lm-tr-graph .lm-tr-node, .lm-tr-graph .lm-tr-edge { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+.lm-tr-node {
+  display: inline-block; padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong);
+  background: var(--white); font-family: var(--mono); font-size: var(--text-micro); letter-spacing: .02em; color: var(--fg-soft);
+  transition: background-color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth), color 200ms var(--ease-smooth);
+}
+.lm-tr-node.on { background: var(--yellow); border-color: var(--yellow-deep); color: var(--ink); }
+.lm-tr-edge { padding: 2px 6px; border-radius: 6px; background: #faf9f5; font-family: var(--mono); font-size: var(--text-micro); color: var(--gray); transition: color 200ms var(--ease-smooth); }
+.lm-tr-edge.on { color: var(--forest); }
+
+/* The text chain: visually hidden on wide screens (the graph shows it). */
+.lm-tr-chain { margin: 0; padding: 0; list-style: none; }
+@media (min-width: 900px) {
+  .lm-tr-chain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+.lm-tr-sources ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lm-tr-source { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #faf9f5; color: var(--gray); transition: border-color 200ms var(--ease-smooth), background-color 200ms var(--ease-smooth); }
+.lm-tr-source[data-active] { background: var(--white); border-color: var(--ink); }
+.lm-tr-source-head { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: var(--text-micro); }
+.lm-tr-source[data-active] .lm-tr-source-head span:first-child { color: var(--forest); }
+.lm-tr-source-head span:last-child { color: var(--gray); text-align: right; }
+.lm-tr-source[data-active] .lm-tr-source-text { color: var(--ink-sub); }
+
+/* Under 900 px: answer, then the selected path as a vertical chain, then
+   only the source that line cites. */
+@media (max-width: 899px) {
+  .lm-tr-body { grid-template-columns: 1fr; gap: 24px; padding: 18px; }
+  .lm-tr-graph { display: none; }
+  .lm-tr-chain li { display: flex; flex-direction: column; align-items: flex-start; }
+  .lm-tr-chain .lm-tr-edge { margin: 4px 0 4px 18px; padding: 4px 0 4px 12px; border-left: 2px solid var(--ink); border-radius: 0; background: none; }
+  .lm-tr-source:not([data-active]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-tr-line, .lm-tr-node, .lm-tr-edge, .lm-tr-source, .lm-tr-graph line { transition: none; }
+}
+
 /* Honeypot field — visually removed but still present in the DOM for bots */
 .sr-only-honeypot {
   position: absolute;
