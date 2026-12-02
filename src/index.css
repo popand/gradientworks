@@ -191,11 +191,22 @@ a.hl { display: inline-block; padding-block: 6px; }
 
 /* Hover answers on every primary link, not just buttons. */
 .btn-primary:hover, .btn-glass:hover { transform: translateY(-3px); }
+/* The sun button deepens on hover instead of paling, and lifts like the others. */
+.btn-sun:hover { background: var(--yellow-deep); transform: translateY(-3px); box-shadow: 0 16px 30px -14px #c9aa3b99; }
+/* Text links: a yellow underline wipes in under the ink one. */
+.lm-svc-link, .lm-notch-alt a {
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-repeat: no-repeat; background-position: 0 calc(100% - 9px); background-size: 0% 6px;
+  transition: background-size var(--dur-base) var(--ease-smooth), text-decoration-color var(--dur-fast);
+}
+.lm-svc-link:hover, .lm-notch-alt a:hover { background-size: 100% 6px; }
+.lm-svc-arrow { display: inline-block; transition: transform var(--dur-base) var(--ease-smooth); }
+.lm-svc-link:hover .lm-svc-arrow { transform: translateY(-3px); }
 .lm-nav a::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 8px; height: 2px; border-radius: 1px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-smooth); }
 .lm-nav a:hover::after, .lm-nav a[aria-current="true"]::after { transform: scaleX(1); }
 .lm-logo svg { transition: transform var(--dur-base) var(--ease-smooth); }
 .lm-logo:hover svg { transform: rotate(-14deg); }
-.lm-notch-alt a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast); }
+.lm-notch-alt a { text-decoration: underline; text-decoration-color: #1a1a1740; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .lm-notch-alt a:hover { text-decoration-color: currentColor; }
 @media (hover: none) { .lm-logo:hover svg { transform: none; } }
 
@@ -230,17 +241,19 @@ a.hl { display: inline-block; padding-block: 6px; }
 h2, h3 { text-wrap: balance; }
 
 /* Skip link: off screen until focused, then a pill above the header. */
-.lm-skip { transition: none; position: fixed; top: 12px; left: 12px; z-index: 100; transform: translateY(-160%); }
-.lm-skip:not(:focus-visible) { opacity: 0; box-shadow: none; pointer-events: none; }
-.lm-skip:focus-visible { transform: none; }
+.lm-skip { transition: none; position: fixed; top: 12px; left: 12px; z-index: 100; }
+.lm-skip:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; box-shadow: none; pointer-events: none; }
 main:focus { outline: none; }
 
 /* A scroll reveal never hides what the keyboard is on: if focus lands inside a
    wrapper that is still fading in (inline opacity from Motion), show it now. */
 [style*="opacity"]:has(:focus-visible) { opacity: 1 !important; transform: none !important; }
+/* Reduced motion: reveals start at their end state, in the prerendered HTML
+   too, instead of fading in once they scroll into view. */
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; transform: none !important; } }
 
 /* Keyboard focus is as visible as the pointer's hover. */
-a:focus-visible, button:focus-visible:not(.btn), .lm-burger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+a:focus-visible:not(.btn), button:focus-visible:not(.btn), .lm-burger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .on-ink a:focus-visible, .lm-footer a:focus-visible { outline-color: var(--yellow); }
 
 /* Header ground. The DS cream-at-80% let headings and body copy read through
@@ -345,11 +358,12 @@ a:focus-visible, button:focus-visible:not(.btn), .lm-burger:focus-visible { outl
 .lm-trace { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .lm-trace:last-child { border-bottom: 0; }
 .lm-trace .step-num { flex: none; width: 120px; white-space: nowrap; }
+@media (max-width: 560px) { .lm-trace { flex-direction: column; gap: 2px; } .lm-trace .step-num { width: auto; } }
 
 /* Services: agents on top (the method featured, three services beneath it),
    then the software foundation as a hairline strip with less weight. */
 .lm-svc-group { display: flex; flex-direction: column; gap: var(--grid-gap); }
-.lm-svc-head { margin: 0 0 4px; font-size: var(--text-h3); }
+.lm-svc-head { margin: 0 0 4px; }
 .lm-svc-method .lm-card-body { gap: 0; }
 .lm-svc-parts { display: grid; gap: 20px 40px; margin-top: 20px; }
 .lm-svc-parts h4 { margin: 0 0 6px; font-size: var(--text-btn); font-weight: 560; color: var(--ink); }
@@ -359,8 +373,10 @@ a:focus-visible, button:focus-visible:not(.btn), .lm-burger:focus-visible { outl
   .lm-svc-parts > div + div { padding-left: 40px; border-left: 1px solid #c9aa3b40; }
   .lm-svc-parts { column-gap: 0; }
   .lm-svc-parts > div:first-child { padding-right: 40px; }
+  /* The link closes the right-hand column instead of leaving its corner empty. */
+  .lm-svc-link { align-self: flex-start; margin-left: calc(50% + 40px); }
 }
-.lm-svc-link { align-self: flex-start; margin-top: 24px; font-size: var(--text-btn-sm); font-weight: 560; color: var(--ink); text-decoration: underline; text-decoration-color: #1a1a1740; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast); }
+.lm-svc-link { align-self: flex-start; margin-top: 24px; font-size: var(--text-btn-sm); font-weight: 560; color: var(--ink); text-decoration: underline; text-decoration-color: #1a1a1740; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .lm-svc-link:hover { text-decoration-color: currentColor; }
 .lm-svc-base { display: grid; gap: 0 var(--grid-gap); margin: 0; }
 .lm-svc-base > div { padding: 18px 0; border-top: 1px solid var(--line); }
@@ -383,9 +399,11 @@ a:focus-visible, button:focus-visible:not(.btn), .lm-burger:focus-visible { outl
   position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%;
   padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--white);
   text-align: left; color: var(--ink); cursor: pointer;
-  transition: background-color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth);
+  transition: background-color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth), transform 200ms var(--ease-smooth), box-shadow 200ms var(--ease-smooth);
 }
-.lm-tr-line:hover { border-color: var(--line-strong); }
+.lm-tr-line:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: 0 14px 24px -16px #1a1a1759; }
+.lm-tr-line[data-active]:hover { border-color: var(--ink); }
+@media (hover: none) { .lm-tr-line:hover { transform: none; box-shadow: none; } }
 .lm-tr-line[data-active] { background: var(--love-wash); border-color: var(--yellow-deep); }
 .lm-tr-line:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .lm-tr-account { font-weight: 560; }

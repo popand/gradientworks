@@ -87,7 +87,7 @@ const Services = () => {
 
         {/* Agents on top: the method leads, three services build on it. */}
         <div className="lm-svc-group" style={{ marginTop: 'var(--stack-gap)' }}>
-          <motion.h3 {...revealWhen(isInView, 1)} className="lm-svc-head">Agentic AI</motion.h3>
+          <motion.h3 {...revealWhen(isInView, 1)} className="eyebrow left lm-svc-head">Agentic AI</motion.h3>
 
           <motion.article {...revealWhen(isInView, 2)} className="lm-card feature lm-svc-method">
             <div className="lm-card-body">
@@ -108,7 +108,7 @@ const Services = () => {
                   scrollToSection('#about')
                 }}
               >
-                See how an answer traces back <span aria-hidden="true">↑</span>
+                See how an answer traces back <span className="lm-svc-arrow" aria-hidden="true">↑</span>
               </a>
             </div>
           </motion.article>
@@ -127,7 +127,7 @@ const Services = () => {
 
         {/* Systems underneath: a quiet foundation strip, not another card row. */}
         <div className="lm-svc-group" style={{ marginTop: 'clamp(48px, 6vw, 80px)' }}>
-          <motion.h3 {...revealWhen(isInView, 6)} className="lm-svc-head">The systems underneath</motion.h3>
+          <motion.h3 {...revealWhen(isInView, 6)} className="eyebrow left lm-svc-head">The systems underneath</motion.h3>
           <motion.dl {...revealWhen(isInView, 7)} className="lm-svc-base">
             {softwareServices.map((s) => (
               <div key={s.title}>
