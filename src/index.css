@@ -217,11 +217,13 @@ a.hl { display: inline-block; padding-block: 6px; }
    first paint without waiting for the bundle (LCP). Same reveal as
    motion.ts: 700 ms, --ease-smooth, a 14 px rise, 80 ms between steps.
    Transform-only movement, so nothing shifts layout. */
-@keyframes lm-load { from { opacity: 0; transform: translateY(14px); } }
-.lm-load { animation: lm-load var(--dur-reveal) var(--ease-smooth) both; }
-.lm-load-1 { animation-delay: var(--reveal-d1); }
-.lm-load-2 { animation-delay: var(--reveal-d2); }
-.lm-load-3 { animation-delay: var(--reveal-d3); }
+/* Shorter than the scroll reveal on purpose: the first screen should be
+   still within about 600 ms of first paint, even on a slow phone. */
+@keyframes lm-load { from { opacity: 0; transform: translateY(10px); } }
+.lm-load { animation: lm-load 480ms var(--ease-smooth) both; }
+.lm-load-1 { animation-delay: 40ms; }
+.lm-load-2 { animation-delay: 80ms; }
+.lm-load-3 { animation-delay: 120ms; }
 @media (prefers-reduced-motion: reduce) { .lm-load { animation: none; } }
 
 /* Polish pass. */
@@ -390,7 +392,7 @@ a:focus-visible:not(.btn), button:focus-visible:not(.btn), .lm-burger:focus-visi
    window. Quiet ink hairlines everywhere; the selected line's path is the
    only colour, in the yellow mark.
    ------------------------------------------------------------------ */
-.lm-tr { margin: 0; font-size: var(--text-body-sm); }
+.lm-tr { margin: 0; font-size: var(--text-body-sm); scroll-margin-top: calc(var(--header) + 24px); }
 .lm-tr-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr); gap: 28px; padding: 24px; }
 .lm-tr .note { margin: 0 0 12px; }
 .lm-tr-q { margin: 0 0 22px; font-family: var(--serif); font-size: var(--text-h3); font-weight: 560; line-height: 1.25; letter-spacing: var(--tracking-display); color: var(--ink); text-wrap: balance; }
