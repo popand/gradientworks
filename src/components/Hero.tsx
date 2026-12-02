@@ -4,22 +4,28 @@ import HeroRun from './HeroRun'
 const Hero = () => {
   return (
     <section id="home" style={{ padding: 'calc(var(--header) + 14px) var(--gutter) 0' }}>
-      <div className="lm-panel lm-panel-hero">
+      <div className="lm-panel lm-panel-hero lm-hero-paint">
         {/* The panel, not the viewport, holds the imagery. .lm-panel-bg adds the
             cream fade so the headline stays legible, plus the grain. */}
         <div className="lm-panel-bg" aria-hidden="true">
-          {/* A hand-drawn map with one route highlighted: the trace, on paper.
-              Generated for this site; the run window sits on the route. */}
-          <img
-            src="/hero-map-1200.webp"
-            srcSet="/hero-map-1200.webp 1200w, /hero-map-2400.webp 2400w"
-            sizes="100vw"
-            alt=""
-            width={2400}
-            height={1395}
-            fetchPriority="high"
-            decoding="async"
-          />
+          {/* An oil-painted lavender sky over a meadow (the art direction the
+              design system names), as a seamless 6 s loop: clouds drift, the
+              sun glow breathes, wind moves through the grass. Made with
+              Higgsfield and the oil-motion pipeline. The poster is the loop's
+              first frame, set as the panel's CSS background (smaller on phones), so the
+              painting shows before the video arrives, without JS, and under
+              reduced motion, where the video is hidden (index.css). */}
+          <video
+            className="lm-hero-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          >
+            <source src="/hero-paint-mobile.mp4" type="video/mp4" media="(max-width: 700px)" />
+            <source src="/hero-paint.mp4" type="video/mp4" />
+          </video>
         </div>
 
         <div className="lm-panel-content">

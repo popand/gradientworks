@@ -546,3 +546,10 @@ a:focus-visible:not(.btn), button:focus-visible:not(.btn), .lm-burger:focus-visi
 @media (prefers-reduced-motion: reduce) {
   .lm-run-in, .lm-run-type, .lm-run-busy, .lm-run-done, .lm-run-node, .lm-run-edge { animation: none; }
 }
+
+/* Hero painted sky (Hero.tsx). The poster doubles as the panel background, so
+   the painting is there before the video, without JS and under reduced motion. */
+.lm-hero-paint .lm-panel-bg { background: var(--violet-soft) url(/hero-paint-poster.webp) center 60% / cover no-repeat; }
+@media (max-width: 700px) { .lm-hero-paint .lm-panel-bg { background-image: url(/hero-paint-poster-sm.webp); } }
+.lm-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+@media (prefers-reduced-motion: reduce) { .lm-hero-video { display: none; } }

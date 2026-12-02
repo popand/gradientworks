@@ -20,6 +20,7 @@ const notFound = template
   .replace(slot, `<div id="root">${renderNotFound()}</div>`)
   .replace(/<script type="module"[^>]*><\/script>\s*/g, '')
   .replace(/<link rel="modulepreload"[^>]*>\s*/g, '')
+  .replace(/<link rel="preload" as="image"[^>]*>\s*/g, '')
   .replace(/<title>[^<]*<\/title>/, '<title>Page not found · GradientWorks</title>')
   .replace(/<link rel="canonical"[^>]*>\s*/, '')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/, '')
