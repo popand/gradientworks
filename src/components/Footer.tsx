@@ -25,7 +25,7 @@ const columns = [
 ]
 
 const socialLinks = [
-  { icon: <FaGithub size={15} />, href: '#', label: 'GitHub' },
+  { icon: <FaGithub size={15} />, href: 'https://github.com/gradientworks-ca', label: 'GitHub' },
   { icon: <FaLinkedin size={15} />, href: '#', label: 'LinkedIn' },
   { icon: <FaXTwitter size={15} />, href: '#', label: 'X' },
 ]
@@ -83,7 +83,13 @@ const Footer = () => {
           <span>© {currentYear} GradientWorks. All rights reserved</span>
           <span className="flex gap-3.5">
             {socialLinks.map((social) => (
-              <a key={social.label} href={social.href} aria-label={social.label} className="lm-icon-btn">
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                className="lm-icon-btn"
+                {...(social.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
                 {social.icon}
               </a>
             ))}
