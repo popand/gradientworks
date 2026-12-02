@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * How an ontology-grounded answer traces back to its source: the question and
@@ -9,7 +9,15 @@ import { useState } from 'react'
  *
  * Illustrative: the companies, dates and record IDs are invented, and the
  * window says so.
+ *
+ * Other sections can ask for a replay (TRACE_REPLAY_EVENT): once the figure
+ * is on screen, the first line is selected and its path lights one step at a
+ * time, node, edge, node … then the source. Any pointer or keyboard choice
+ * stops it. Under reduced motion the whole path shows at once.
  */
+
+export const TRACE_REPLAY_EVENT = 'gw:trace-replay'
+const REPLAY_STEP_MS = 260
 
 type NodeId = 'customer' | 'contract' | 'sla' | 'ticket'
 type EdgeId = 'hasContract' | 'raised' | 'governedBy'
@@ -72,12 +80,79 @@ const answer: AnswerLine[] = [
 const TraceDiagram = () => {
   const [selected, setSelected] = useState(answer[0].id)
   const [hovered, setHovered] = useState<string | null>(null)
+  // How many steps of the path are lit during a replay; null when not replaying.
+  const [lit, setLit] = useState<number | null>(null)
+  const figureRef = useRef<HTMLElement>(null)
+  const timer = useRef<number | undefined>(undefined)
+
   const line = answer.find((l) => l.id === (hovered ?? selected)) ?? answer[0]
-  const onNode = (id: NodeId) => line.path.nodes.includes(id)
-  const onEdge = (id: EdgeId) => line.path.edges.includes(id)
+  // Steps alternate node, edge, node …; the source is the step after the last node.
+  const onNode = (id: NodeId) => {
+    const i = line.path.nodes.indexOf(id)
+    return i >= 0 && (lit === null || 2 * i < lit)
+  }
+  const onEdge = (id: EdgeId) => {
+    const i = line.path.edges.indexOf(id)
+    return i >= 0 && (lit === null || 2 * i + 1 < lit)
+  }
+  const sourceOn = lit === null || lit >= 2 * line.path.nodes.length
+
+  const stopReplay = () => {
+    window.clearInterval(timer.current)
+    setLit(null)
+  }
+
+  useEffect(() => {
+    const figure = figureRef.current
+    if (!figure) return
+    let pending = false
+
+    const play = () => {
+      pending = false
+      setHovered(null)
+      setSelected(answer[0].id)
+      window.clearInterval(timer.current)
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setLit(null)
+        return
+      }
+      const total = 2 * answer[0].path.nodes.length
+      let step = 0
+      setLit(0)
+      timer.current = window.setInterval(() => {
+        step += 1
+        setLit(step)
+        if (step >= total) {
+          window.clearInterval(timer.current)
+          setLit(null)
+        }
+      }, REPLAY_STEP_MS)
+    }
+
+    // Wait until the figure is mostly on screen, so the replay is seen.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (pending && entry.isIntersecting) play()
+      },
+      { threshold: 0.6 }
+    )
+    observer.observe(figure)
+
+    const onReplay = () => {
+      pending = true
+      const r = figure.getBoundingClientRect()
+      if (r.top >= 0 && r.bottom <= window.innerHeight) play()
+    }
+    window.addEventListener(TRACE_REPLAY_EVENT, onReplay)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener(TRACE_REPLAY_EVENT, onReplay)
+      window.clearInterval(timer.current)
+    }
+  }, [])
 
   return (
-    <figure className="lm-mock lm-tr">
+    <figure id="trace" ref={figureRef} className="lm-mock lm-tr">
       <div className="lm-mock-bar">
         <span className="lm-mock-lights" aria-hidden="true">
           <i />
@@ -102,9 +177,18 @@ const TraceDiagram = () => {
                   className="lm-tr-line"
                   aria-pressed={selected === l.id}
                   data-active={line.id === l.id || undefined}
-                  onClick={() => setSelected(l.id)}
-                  onFocus={() => setSelected(l.id)}
-                  onMouseEnter={() => setHovered(l.id)}
+                  onClick={() => {
+                    stopReplay()
+                    setSelected(l.id)
+                  }}
+                  onFocus={() => {
+                    stopReplay()
+                    setSelected(l.id)
+                  }}
+                  onMouseEnter={() => {
+                    stopReplay()
+                    setHovered(l.id)
+                  }}
                   onMouseLeave={() => setHovered(null)}
                 >
                   <span className="lm-tr-account">{l.account}</span>
@@ -190,7 +274,7 @@ const TraceDiagram = () => {
             {(Object.keys(sources) as SourceId[]).map((id) => {
               const s = sources[id]
               return (
-                <li key={id} className="lm-tr-source" data-active={line.source === id || undefined}>
+                <li key={id} className="lm-tr-source" data-active={(line.source === id && sourceOn) || undefined}>
                   <span className="lm-tr-source-head">
                     <span>[{s.n}] {s.kind}</span>
                     <span>{s.ref}</span>

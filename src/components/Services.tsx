@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { revealWhen, scrollToSection } from '../motion'
+import { TRACE_REPLAY_EVENT } from './TraceDiagram'
 
 interface ServiceItem {
   title: string
@@ -101,11 +102,12 @@ const Services = () => {
                 ))}
               </div>
               <a
-                href="#about"
+                href="#trace"
                 className="lm-svc-link"
                 onClick={(e) => {
                   e.preventDefault()
-                  scrollToSection('#about')
+                  scrollToSection('#trace')
+                  window.dispatchEvent(new Event(TRACE_REPLAY_EVENT))
                 }}
               >
                 See how an answer traces back <span className="lm-svc-arrow" aria-hidden="true">↑</span>
