@@ -16,8 +16,15 @@ export const REVEAL_RISE = 14
 /** Delay between staggered siblings. */
 export const STAGGER = 0.08
 
+/**
+ * Every reveal carries data-reveal so CSS can show it at its end state under
+ * reduced motion (index.css): Motion only drops the transform there, and the
+ * opacity would otherwise wait for the element to scroll into view.
+ */
+
 /** The DS reveal, as Motion props. `delay` is in stagger steps (0, 1, 2 …). */
 export const reveal = (step = 0) => ({
+  'data-reveal': '',
   initial: { opacity: 0, transform: `translateY(${REVEAL_RISE}px)` },
   animate: { opacity: 1, transform: 'translateY(0px)' },
   transition: { duration: REVEAL_DURATION, delay: step * STAGGER, ease: EASE_SMOOTH },
@@ -25,6 +32,7 @@ export const reveal = (step = 0) => ({
 
 /** Same reveal, gated on an in-view flag (sections below the fold). */
 export const revealWhen = (visible: boolean, step = 0) => ({
+  'data-reveal': '',
   initial: { opacity: 0, transform: `translateY(${REVEAL_RISE}px)` },
   animate: visible ? { opacity: 1, transform: 'translateY(0px)' } : {},
   transition: { duration: REVEAL_DURATION, delay: step * STAGGER, ease: EASE_SMOOTH },
