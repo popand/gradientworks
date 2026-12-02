@@ -32,7 +32,7 @@ The app follows a simple vertical layout pattern with all content on one scrolla
 App.tsx (root)
 ├── Navigation (fixed 74 px header, .lm-header)
 ├── main
-│   ├── Hero      (.lm-panel.lm-panel-hero with art, dome and agent mockup)
+│   ├── Hero      (.lm-panel.lm-panel-hero over a generated map photo; HeroRun plays the agent run once, in CSS)
 │   ├── About     (ontology explained + TraceDiagram: answer → ontology → cited source)
 │   ├── Services  (two card groups, one featured love-wash card)
 │   ├── Process   (three how-it-works step cards with DS visuals)

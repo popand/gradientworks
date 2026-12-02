@@ -244,7 +244,7 @@ h2, h3 { text-wrap: balance; }
 
 /* Skip link: off screen until focused, then a pill above the header. */
 .lm-skip { transition: none; position: fixed; top: 12px; left: 12px; z-index: 100; }
-.lm-skip:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; box-shadow: none; pointer-events: none; }
+.lm-skip:not(:focus-visible) { clip-path: inset(50%); box-shadow: none; pointer-events: none; }
 main:focus { outline: none; }
 
 /* A scroll reveal never hides what the keyboard is on: if focus lands inside a
@@ -481,4 +481,68 @@ a:focus-visible:not(.btn), button:focus-visible:not(.btn), .lm-burger:focus-visi
 @media (prefers-contrast: more) {
   .lm-header.scrolled { border-color: var(--sage2); }
   .lm-card, .lm-quote { border-color: var(--sage2); }
+}
+
+/* ------------------------------------------------------------------
+   Hero live run (HeroRun.tsx). Resting styles are the finished run; each
+   animation plays only *from* an earlier state, with its delay in --d, so
+   reduced motion (no animation) shows the complete run. Timeline, from
+   first paint: question types 0.6–1.2 s, steps 1.25–2.15 s, graph lights
+   1.3–1.95 s, answers 2.3–2.54 s, "Answered" at 2.7 s.
+   ------------------------------------------------------------------ */
+@keyframes lm-run-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes lm-run-type { from { max-width: 0; } to { max-width: 42ch; } }
+@keyframes lm-run-node { from { background: var(--white); border-color: var(--line-strong); color: var(--fg-soft); } }
+@keyframes lm-run-draw { from { stroke-dashoffset: 1; } }
+@keyframes lm-run-out { from, to { opacity: 1; } }
+@keyframes lm-run-later { from, to { opacity: 0; } }
+
+.lm-run-in { animation: lm-run-in 360ms var(--ease-smooth) var(--d, 0ms) both; }
+
+.lm-run-pill { position: relative; z-index: 6; margin-bottom: -16px; }
+.lm-run-type { display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; animation: lm-run-type 620ms steps(40, end) 600ms both; }
+.lm-run-status { position: relative; display: grid; flex: none; }
+.lm-run-status > * { grid-area: 1 / 1; text-align: right; }
+.lm-run-busy { opacity: 0; animation: lm-run-out 1ms 2700ms backwards; }
+.lm-run-done { animation: lm-run-later 1ms 2700ms backwards; }
+
+.lm-run-window .lm-mock-bar { margin: 0; }
+.lm-run-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 26px 20px 18px; font-size: var(--text-body-sm); line-height: 1.4; }
+.lm-run-col .note { margin: 0 0 10px; }
+
+.lm-run-steps, .lm-run-answers { margin: 0; padding: 0; list-style: none; }
+.lm-run-steps li { display: flex; flex-direction: column; gap: 0; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.lm-run-steps li:last-child { border-bottom: 0; }
+.lm-run-step-text { color: var(--ink-sub); }
+
+.lm-run-graph { position: relative; aspect-ratio: 400 / 260; margin-top: 6px; }
+.lm-run-graph svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lm-run-edge { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; animation: lm-run-draw 380ms var(--ease-smooth) var(--d, 0ms) both; }
+.lm-run-node, .lm-run-edge-label { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--mono); }
+.lm-run-node { padding: 3px 10px; border-radius: var(--radius-pill); border: 1px solid var(--yellow-deep); background: var(--yellow); color: var(--ink); font-size: 11px; animation: lm-run-node 320ms var(--ease-smooth) var(--d, 0ms) both; }
+.lm-run-edge-label { padding: 0 4px; background: #faf9f5; color: var(--forest); font-size: 10px; }
+.lm-run-edge-label.lm-run-in { animation-name: lm-run-in-label; }
+@keyframes lm-run-in-label { from { opacity: 0; } }
+
+.lm-run-answers { display: flex; flex-direction: column; gap: 6px; }
+.lm-run-answers li { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--white); }
+.lm-run-account { font-weight: 560; color: var(--ink); }
+.lm-run-why { grid-column: 1; color: var(--fg-soft); }
+.lm-run-cite { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--mono); font-size: var(--text-micro); color: var(--forest); }
+
+@media (max-width: 900px) {
+  .lm-run-body { grid-template-columns: 1fr 1fr; }
+  .lm-run-graph-col { display: none; }
+}
+@media (max-width: 600px) {
+  .lm-run-body { grid-template-columns: 1fr; gap: 18px; padding: 28px 14px 14px; }
+  .lm-run-window .lm-mock-app, .lm-run-window .lm-mock-meta { white-space: nowrap; }
+  .lm-run-window .lm-mock-meta { letter-spacing: .04em; }
+}
+/* "Agents that answer" filled a phone line exactly, so the fallback serif
+   wrapped it to four lines and the font swap shifted the hero. The slack keeps
+   both faces on two lines. */
+@media (max-width: 600px) { .lm-panel-hero h1 { font-size: min(42px, 9.4vw); } }
+@media (prefers-reduced-motion: reduce) {
+  .lm-run-in, .lm-run-type, .lm-run-busy, .lm-run-done, .lm-run-node, .lm-run-edge { animation: none; }
 }
