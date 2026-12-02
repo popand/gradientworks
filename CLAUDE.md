@@ -92,7 +92,7 @@ Framer Motion, tuned to the DS motion tokens via `src/motion.ts`:
 - Each section component is self-contained
 - Logo import: `import logo from '../assets/logo.png'`; wordmark is `font-serif` at 22 px / 560
 - Contact form posts to `/api/contact` (Vercel function using Resend); inputs use `.lm-input` / `.lm-textarea`
-- Footer social links are placeholders (`#`) until real profiles exist
+- Footer social links: GitHub points to https://github.com/gradientworks-ca; LinkedIn and X are placeholders (`#`) until real profiles exist
 
 ## Critical Configuration
 
